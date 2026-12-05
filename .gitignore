@@ -1,0 +1,59 @@
+# Rust build artifacts
+**/target/
+**/*.rs.bk
+
+# Native build outputs
+*.pdb
+*.ilk
+*.dSYM/
+
+# Release artifacts
+/dist/
+/release/
+/out/
+*.msi
+*.msix
+
+# Profiling, coverage, fuzzing
+*.profraw
+*.profdata
+/coverage/
+perf.data*
+flamegraph.svg
+/fuzz/corpus/
+/fuzz/artifacts/
+
+# Secrets and code signing
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.packcraft-tmp
+/scratch/
+
+# Logs
+*.log
+
+# Operating system files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# IDE and editor files
+.idea/
+.vs/
+.vscode/
+*.iml
+*.user
+*.suo

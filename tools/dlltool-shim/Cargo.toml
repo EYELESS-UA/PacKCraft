@@ -1,0 +1,16 @@
+[package]
+name = "dlltool-shim"
+version = "0.1.0"
+edition = "2021"
+description = "Replacement for GNU dlltool (needs `as.exe`) that builds import libraries with rust-lld"
+
+# Standalone: not part of the main crate's workspace.
+[workspace]
+
+[[bin]]
+name = "dlltool"
+path = "src/main.rs"
+
+[[bin]]
+name = "ld"
+path = "src/ld.rs"

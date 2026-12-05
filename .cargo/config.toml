@@ -1,0 +1,25 @@
+# Windows GNU toolchain without a MinGW installation.
+#
+# 1. rustc needs `dlltool` for raw-dylib imports (windows-link / getrandom), and the
+#    real dlltool requires `as.exe`, which rustup does not ship. tools/bin/dlltool.exe
+#    (tools/dlltool-shim/src/main.rs) builds the import libraries with rust-lld instead.
+#
+# 2. GNU ld mis-links when short (MSVC-style) import libraries and GNU import
+#    libraries for the same DLL are mixed: an IAT terminator lands in the middle
+#    of a DLL's thunk list and the process crashes before main(). rustup's gcc
+#    ignores `-fuse-ld=lld`, so tools/ld/ld.exe (tools/dlltool-shim/src/ld.rs) is
+#    put first on gcc's program search path with -B and forwards the link to
+#    `rust-lld -flavor gnu`, which handles both kinds of import libraries.
+#
+# Rebuild the helpers with:
+#   cargo build --release --manifest-path tools/dlltool-shim/Cargo.toml --config "target.x86_64-pc-windows-gnu.rustflags=[]"
+#   copy tools\dlltool-shim\target\release\dlltool.exe tools\bin\
+#   copy tools\dlltool-shim\target\release\ld.exe tools\ld\
+[target.x86_64-pc-windows-gnu]
+rustflags = [
+    "-Cdlltool=C:/Users/Lorens/Documents/GitHub/Arxiv/tools/bin/dlltool.exe",
+    "-Clink-arg=-BC:/Users/Lorens/Documents/GitHub/Arxiv/tools/ld",
+]
+
+[env]
+DLLTOOL_SHIM_LLD = "C:/Users/Lorens/.rustup/toolchains/stable-x86_64-pc-windows-gnu/lib/rustlib/x86_64-pc-windows-gnu/bin/rust-lld.exe"
